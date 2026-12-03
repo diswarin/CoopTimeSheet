@@ -26,7 +26,7 @@
 - ลงเวลาผ่าน LINE ด้วยภาษาไทย (`เข้างาน`, `ออกงาน`, `สรุป`, …)
 - ลงเวลาผ่าน Discord Slash Command (`/checkin`, `/checkout`, `/log`, `/status`)
 - ซิงค์ขึ้น Google Sheets อัตโนมัติผ่าน Apps Script ไม่ต้องใช้ API Key
-- เปิดใช้ฟรีบน AppSheet จากสมุดตารางที่สคริปต์เตรียมให้ โดยไม่ต้องเช่าโฮสต์เพิ่ม
+- เลือกได้สองทาง: ขึ้นโฮสต์เป็นเว็บ หรือเปิดฟรีบน AppSheet โดยไม่ใช้ PHP
 
 ## เริ่มใช้งานใน 3 คำสั่ง
 
@@ -54,7 +54,10 @@ npm run dev:server
 npm run build
 ```
 
-รายละเอียดติดตั้ง LINE, Discord, Google Sheets และการขึ้นโฮสต์อยู่ที่ [docs/SETUP.md](docs/SETUP.md)
+เลือกทางติดตั้งได้จาก [docs/SETUP.md](docs/SETUP.md)
+
+- ทางโฮสต์ (เว็บ, PHP หรือ Node, LINE, Discord): [docs/HOST.md](docs/HOST.md)
+- ทาง AppSheet (ฟรี, ไม่ใช้ PHP): [docs/APPSHEET.md](docs/APPSHEET.md)
 
 ## บัญชีทดลอง (โหมด Demo)
 
@@ -89,22 +92,30 @@ flowchart LR
   server --> sheets
 ```
 
-มี 2 แบบให้เลือกตามโฮสต์:
+แผนภาพด้านบนเป็นทางโฮสต์ ทาง AppSheet เปิดแอปจากสมุด Google Sheet โดยตรง ไม่ผ่าน PHP
 
-| แบบ | เหมาะกับ | วิธีรัน |
+เลือกหนึ่งทางก่อน รายละเอียดอยู่ในคู่มือของทางนั้น
+
+| ทาง | เหมาะกับ | ไฟล์ที่ใช้ |
 |---|---|---|
-| AppSheet | ใช้ฟรีจาก Google Sheet ไม่ต้องเช่าโฮสต์ | เมนู CoopTimeSheet → เตรียมสมุด AppSheet แล้ว Create an app |
+| [ทางโฮสต์](docs/HOST.md) | หน้าเว็บ, LINE, Discord | `src/` กับ `hosting/` (PHP) หรือ `server/` (Node) |
+| [ทาง AppSheet](docs/APPSHEET.md) | แอปฟรีจาก Google Sheet | `google-apps-script/Code.gs` เท่านั้น |
+
+ในทางโฮสต์ เลือกตัวรันเซิร์ฟเวอร์ได้อีกครั้ง
+
+| ตัวรัน | เหมาะกับ | วิธีรัน |
+|---|---|---|
 | Node (`server/`) | พัฒนาในเครื่อง หรือ VPS ที่รันโปรเซสค้างได้ | `npm run dev:server` |
 | PHP (`hosting/`) | Shared hosting ที่เสิร์ฟ static + PHP | build หน้าเว็บแล้วอัปโหลดคู่กับโฟลเดอร์ `hosting/` |
-
-ทั้งสองแบบใช้ชุดคำสั่งแชทเดียวกัน และซิงค์ชีตชุดเดียวกัน
 
 ## คู่มือฉบับเต็ม
 
 | เอกสาร | สำหรับใคร |
 |---|---|
-| [docs/USAGE.md](docs/USAGE.md) | นักศึกษา พี่เลี้ยง ผู้ดูแล — วิธีลงเวลา อนุมัติ พิมพ์ และคำสั่งแชท |
-| [docs/SETUP.md](docs/SETUP.md) | คนที่เอา repo ไปติดตั้งเอง — env, LINE, Discord, Sheets, AppSheet, ขึ้นโฮสต์ |
+| [docs/SETUP.md](docs/SETUP.md) | เลือกทางโฮสต์หรือทาง AppSheet |
+| [docs/HOST.md](docs/HOST.md) | ติดตั้งเว็บ, PHP หรือ Node, LINE, Discord, Sheets |
+| [docs/APPSHEET.md](docs/APPSHEET.md) | เปิดแอปฟรีจาก Google Sheet โดยไม่ใช้ PHP |
+| [docs/USAGE.md](docs/USAGE.md) | วิธีลงเวลาทั้งสองทาง |
 
 คำสั่งแชทที่ใช้บ่อย:
 
@@ -140,7 +151,7 @@ src/                      หน้าเว็บ React
 server/                   Bot Server (Express) webhook / OAuth / Discord Gateway
 hosting/                  PHP API + webhook สำหรับ shared hosting
 google-apps-script/       Code.gs สำหรับ Google Sheets
-docs/                     คู่มือการใช้งานและการติดตั้ง
+docs/                     HOST.md ทางโฮสต์, APPSHEET.md ทางแอปฟรี, USAGE.md วิธีใช้
 .env.example              เทมเพลตความลับ (คัดลอกเป็น .env)
 hosting/private/secrets.example.php
 ```
