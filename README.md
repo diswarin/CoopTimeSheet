@@ -64,7 +64,7 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/sign-in.png" width="220" alt="หน้าเข้าสู่ระบบบนมือถือ" /><br /><b>เข้าสู่ระบบ</b></td>
+    <td align="center"><img src="docs/screenshots/sign-in.png" width="240" alt="หน้าเข้าสู่ระบบ" /><br /><b>เข้าสู่ระบบ</b></td>
     <td align="center"><img src="docs/screenshots/student-timesheet.png" width="460" alt="หน้าลงเวลาของนักศึกษา" /><br /><b>ลงเวลาบนเว็บ</b></td>
   </tr>
   <tr>
