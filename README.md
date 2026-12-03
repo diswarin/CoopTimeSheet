@@ -64,9 +64,21 @@
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>เว็บ</b><br />เข้างาน ออกงาน พิมพ์ใบส่ง</td>
-    <td align="center"><b>LINE</b><br /><code>เข้างาน</code> <code>ออกงาน</code> <code>สรุป</code></td>
-    <td align="center"><b>Discord</b><br /><code>/checkin</code> <code>/checkout</code> <code>/status</code></td>
+    <td align="center"><img src="docs/screenshots/sign-in.png" width="220" alt="หน้าเข้าสู่ระบบบนมือถือ" /><br /><b>เข้าสู่ระบบ</b></td>
+    <td align="center"><img src="docs/screenshots/student-timesheet.png" width="460" alt="หน้าลงเวลาของนักศึกษา" /><br /><b>ลงเวลาบนเว็บ</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/supervisor-review.jpg" width="680" alt="รายชื่อนักศึกษาและตารางเวลาของ Super Admin" /><br /><b>พี่เลี้ยงและ Super Admin</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/signature-pad.png" width="520" alt="หน้าต่างลงลายมือชื่อผู้อนุมัติ" /><br /><b>ลงนามดิจิทัล</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/discord-notice.png" width="320" alt="ข้อความแจ้งเตือนของบอทใน Discord" /><br /><b>แจ้งเตือนใน Discord</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/sheets-settings.png" width="340" alt="หน้าต่างตั้งค่า Google Sheets" /><br /><b>เชื่อม Google Sheets</b></td>
+    <td align="center"><img src="docs/screenshots/google-sheet.png" width="340" alt="แบบฟอร์มบันทึกเวลาใน Google Sheets" /><br /><b>แบบฟอร์มในชีต</b></td>
   </tr>
 </table>
 </div>
