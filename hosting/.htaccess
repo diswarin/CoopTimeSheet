@@ -1,0 +1,14 @@
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^webhooks/line/?$ webhooks/line.php [L]
+RewriteRule ^webhooks/discord/?$ webhooks/discord.php [L]
+RewriteRule ^api/health/?$ api/health.php [L]
+RewriteRule ^api/state/?$ api/state.php [L]
+RewriteRule ^api/sync-from-portal/?$ api/sync.php [L]
+RewriteRule ^api/admin-pin/?$ api/admin-pin.php [L]
+RewriteRule ^auth/google/start/?$ auth/google-start.php [L]
+RewriteRule ^auth/line/start/?$ auth/line-start.php [L]
+RewriteRule ^auth/google/callback/?$ auth/google-callback.php [L]
+RewriteRule ^auth/line/callback/?$ auth/line-callback.php [L]
+RewriteRule ^auth/ticket/([A-Za-z0-9]+)/?$ auth/ticket.php?ticket=$1 [L]
+RewriteRule ^private/ - [F]
